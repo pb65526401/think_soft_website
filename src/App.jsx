@@ -17,7 +17,7 @@ import CloudConsulting from './Pages/services/CloudConsulting';
 import PowerApps from './Pages/services/PowerApps';
 
 // Industries
-import Retail from './Pages/Industries/Retail';
+import Retails from './Pages/industries/Retails';
 import Fintech from './Pages/Industries/Fintech';
 import CompanyNews from './Pages/News1';
 import CaseStudies from './Pages/CaseStudies'
@@ -62,7 +62,7 @@ function App() {
             <Route path="/services/power-apps" element={<PowerApps />} />
 
             {/* How we work - Industries */}
-            <Route path="/industries/retail" element={<Retail />} />
+            <Route path="/industries/retails" element={<Retails />} />
             <Route path="/industries/fintech" element={<Fintech />} />
 
             {/* Company News */}
