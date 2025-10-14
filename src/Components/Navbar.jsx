@@ -151,9 +151,10 @@ const Navbar = () => {
       label: 'Solutions',
       items: [
         { label: 'Finsol', to: '/solutions/finsol' },
-        { label: 'E-Health', to: '/solutions/e-health' },
-        { label: 'POS', to: '/solutions/pos' },
-        { label: 'Task Manager', to: '/solutions/task-manager' },
+        { label: 'CRM', to: '/solutions/crm' },
+        { label: 'HMIS', to: '/solutions/hmis' },
+        { label: 'Real Estate', to: '/solutions/real-estate' },
+        { label: 'LMS', to: '/solutions/lms' },
       ],
     },
   ];

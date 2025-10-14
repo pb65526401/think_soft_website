@@ -30,15 +30,16 @@ import Events from './Pages/resources/Events';
 
 // Solutions
 import Finsol from './Pages/solutions/Finsol';
-import EHealth from './Pages/solutions/EHealth';      
-import POS from './Pages/solutions/POS';              
-import TaskManager from './Pages/solutions/TaskManager'; 
+import CRM from './Pages/solutions/CRM';      
+import HMIS from './Pages/solutions/HMIS';              
+import RealEstate from './Pages/solutions/RealEstate'; 
 
 // Contact
 import Contact from './Pages/Contact';
 
 // Fallback
 import NotFound from './Pages/NotFound';
+import LMS from './Pages/solutions/LMS';
 
 function App() {
   return (
@@ -77,9 +78,10 @@ function App() {
 
             {/* Solutions */}
             <Route path="/solutions/finsol" element={<Finsol />} />
-            <Route path="/solutions/e-health" element={<EHealth />} />
-            <Route path="/solutions/pos" element={<POS />} />
-            <Route path="/solutions/task-manager" element={<TaskManager />} />
+            <Route path="/solutions/hmis" element={<HMIS />} />
+            <Route path="/solutions/crm" element={<CRM />} />
+            <Route path="/solutions/real-estate" element={<RealEstate />} />
+            <Route path="/solutions/lms" element={<LMS />} />
 
             {/* Contact */}
             <Route path="/contact" element={<Contact />} />
