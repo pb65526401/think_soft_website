@@ -3,7 +3,7 @@ import React from 'react';
 
 const Contact = () => {
   return (
-    <div className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div className="py-30 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-12">Get in Touch</h1>
       
       <div className="max-w-3xl mx-auto text-center">

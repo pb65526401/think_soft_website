@@ -50,75 +50,50 @@ const Footer = () => {
   return (
     <footer className="bg-white text-gray-600">
       {/* Main Footer Content */}
-      <div className="py-12 px-4">
+      <div className="py-8 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          {/* Row 1: Logo + Description + Feedback Form */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
             {/* Column 1: Logo + Description */}
-            <div className="space-y-6">
+            <div className="space-y-4">
               <Link to="/" onClick={goToTop}>
-                <img src={logo} alt="ThinkSoft" className="h-16" />
+                <img src={logo} alt="ThinkSoft" className="h-14" />
               </Link>
               <p className="text-sm max-w-xs">
                 Our primary goal is Customer Satisfaction and Integrating Business Intelligence within Information Systems.
               </p>
             </div>
 
-            {/* Column 2: Navigation Links (3 groups) */}
-            <div className="grid grid-cols-2 gap-8 lg:grid-cols-3">
-              <div>
-                <h6 className="text-gray-900 font-bold mb-4">Company</h6>
-                <ul className="space-y-2 text-sm">
-                  <li><Link to="/about" className="hover:text-blue-600 transition">About</Link></li>
-                  <li><Link to="/life" className="hover:text-blue-600 transition">Life at ThinkSoft</Link></li>
-                  <li><Link to="/careers" className="hover:text-blue-600 transition">Careers</Link></li>
-                  <li><Link to="/sustainability" className="hover:text-blue-600 transition">Sustainability</Link></li>
-                </ul>
-              </div>
-              <div>
-                <h6 className="text-gray-900 font-bold mb-4">Services</h6>
-                <ul className="space-y-2 text-sm">
-                  <li><Link to="/services/data" className="hover:text-blue-600 transition">Data Platform</Link></li>
-                  <li><Link to="/services/ai" className="hover:text-blue-600 transition">Enterprise AI</Link></li>
-                  <li><Link to="/services/cloud" className="hover:text-blue-600 transition">Cloud Consulting</Link></li>
-                  <li><Link to="/services/apps" className="hover:text-blue-600 transition">Power Apps</Link></li>
-                </ul>
-              </div>
-              <div>
-                <h6 className="text-gray-900 font-bold mb-4">Solutions</h6>
-                <ul className="space-y-2 text-sm">
-                  <li><Link to="/finsol" className="hover:text-blue-600 transition">Finsol</Link></li>
-                  <li><Link to="/e-health" className="hover:text-blue-600 transition">e-Health</Link></li>
-                  <li><Link to="/pos" className="hover:text-blue-600 transition">POS</Link></li>
-                  <li><Link to="/task-manager" className="hover:text-blue-600 transition">Task Manager</Link></li>
-                </ul>
-              </div>
-            </div>
+            {/* Column 2: Empty for spacing or future content */}
+            <div className="hidden lg:block"></div>
 
-            {/* Column 3: Feedback Form (Right Most) */}
-            <div className="space-y-6">
+            {/* Column 3: Feedback Form */}
+            <div className="space-y-4">
               <h6 className="text-gray-900 font-bold mb-3">Send us feedback</h6>
               <form onSubmit={handleFeedbackSubmit} className="space-y-3">
-                <input
-                  type="text"
-                  placeholder="Your name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  required
-                />
-                <input
-                  type="email"
-                  placeholder="Your email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  required
-                />
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    placeholder="Your name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                  />
+                  <input
+                    type="email"
+                    placeholder="Your email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                  />
+                </div>
                 <textarea
                   placeholder="Your message"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  rows="3"
+                  rows="2"
                   className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   required
                 ></textarea>
@@ -131,16 +106,75 @@ const Footer = () => {
               </form>
             </div>
           </div>
+
+          {/* Row 2: Navigation Links - 3 columns */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Column 1: How we work + Company */}
+            <div className="space-y-6">
+              <div>
+                <h6 className="text-gray-900 font-bold mb-3">How we work</h6>
+                <ul className="space-y-1 text-sm">
+                  <li><Link to="/industries/retail" className="hover:text-blue-600 transition">Retail</Link></li>
+                  <li><Link to="/industries/fintech" className="hover:text-blue-600 transition">Fintech</Link></li>
+                  <li><Link to="/news" className="hover:text-blue-600 transition">News</Link></li>
+                  <li><Link to="/case-studies" className="hover:text-blue-600 transition">Case Studies</Link></li>
+                </ul>
+              </div>
+              
+              <div>
+                <h6 className="text-gray-900 font-bold mb-3">Company</h6>
+                <ul className="space-y-1 text-sm">
+                  <li><Link to="/about" className="hover:text-blue-600 transition">About</Link></li>
+                  <li><Link to="/life" className="hover:text-blue-600 transition">Life at ThinkSoft</Link></li>
+                  <li><Link to="/careers" className="hover:text-blue-600 transition">Careers</Link></li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Column 2: Services + Solutions */}
+            <div className="space-y-6">
+              <div>
+                <h6 className="text-gray-900 font-bold mb-3">Services</h6>
+                <ul className="space-y-1 text-sm">
+                  <li><Link to="/services/data-platform" className="hover:text-blue-600 transition">Data Platform</Link></li>
+                  <li><Link to="/services/enterprise-ai" className="hover:text-blue-600 transition">Enterprise AI</Link></li>
+                  <li><Link to="/services/cloud-consulting" className="hover:text-blue-600 transition">Cloud Consulting</Link></li>
+                  <li><Link to="/services/power-apps" className="hover:text-blue-600 transition">Power Apps</Link></li>
+                </ul>
+              </div>
+              
+              <div>
+                <h6 className="text-gray-900 font-bold mb-3">Solutions</h6>
+                <ul className="space-y-1 text-sm">
+                  <li><Link to="/solutions/finsol" className="hover:text-blue-600 transition">Finsol</Link></li>
+                  <li><Link to="/solutions/e-health" className="hover:text-blue-600 transition">e-Health</Link></li>
+                  <li><Link to="/solutions/pos" className="hover:text-blue-600 transition">POS</Link></li>
+                  <li><Link to="/solutions/task-manager" className="hover:text-blue-600 transition">Task Manager</Link></li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Column 3: Resources */}
+            <div>
+              <h6 className="text-gray-900 font-bold mb-3">Resources</h6>
+              <ul className="space-y-1 text-sm">
+                <li><Link to="/resources/blogs" className="hover:text-blue-600 transition">Blogs</Link></li>
+                <li><Link to="/resources/whitepapers" className="hover:text-blue-600 transition">Whitepapers</Link></li>
+                <li><Link to="/resources/news" className="hover:text-blue-600 transition">News</Link></li>
+                <li><Link to="/resources/events" className="hover:text-blue-600 transition">Events</Link></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Bottom Bar: Copyright (left) + Follow Us (right) */}
-      <div className="border-t border-gray-200 py-6 px-4">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div className="border-t border-gray-200 py-4 px-4">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
           <p className="text-sm">Copyright ©️ 2025 ThinkSoft. All rights reserved.</p>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <span className="text-sm text-gray-600">Follow us:</span>
-            <div className="flex space-x-3">
+            <div className="flex space-x-2">
               <a
                 href="https://www.linkedin.com/company/thinksoft-d-s/?originalSubdomain=pk"
                 target="_blank"
@@ -148,7 +182,7 @@ const Footer = () => {
                 className="text-gray-600 hover:text-blue-600 transition"
                 aria-label="LinkedIn"
               >
-                <BsLinkedin className="h-5 w-5" />
+                <BsLinkedin className="h-4 w-4" />
               </a>
               <a
                 href="https://facebook.com/yourpage"
@@ -157,7 +191,7 @@ const Footer = () => {
                 className="text-gray-600 hover:text-blue-600 transition"
                 aria-label="Facebook"
               >
-                <BsFacebook className="h-5 w-5" />
+                <BsFacebook className="h-4 w-4" />
               </a>
               <a
                 href="https://twitter.com/yourhandle"
@@ -166,7 +200,7 @@ const Footer = () => {
                 className="text-gray-600 hover:text-blue-600 transition"
                 aria-label="Twitter"
               >
-                <BsTwitter className="h-5 w-5" />
+                <BsTwitter className="h-4 w-4" />
               </a>
               <a
                 href="https://instagram.com/yourhandle"
@@ -175,7 +209,7 @@ const Footer = () => {
                 className="text-gray-600 hover:text-pink-500 transition"
                 aria-label="Instagram"
               >
-                <BsInstagram className="h-5 w-5" />
+                <BsInstagram className="h-4 w-4" />
               </a>
               <a
                 href="https://youtube.com/@yourchannel"
@@ -184,7 +218,7 @@ const Footer = () => {
                 className="text-gray-600 hover:text-red-600 transition"
                 aria-label="YouTube"
               >
-                <BsYoutube className="h-5 w-5" />
+                <BsYoutube className="h-4 w-4" />
               </a>
             </div>
           </div>

@@ -1,13 +1,12 @@
-// src/App.js
+// src/App.jsx
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './Components/Navbar';
 import Footer from './Components/Footer';
 
 // Import page components
-import Home from './Pages/Home'; // This will contain Hero + other home sections
+import Home from './Pages/Home';
 import Careers from './Pages/Careers';
-import Sustainability from './Pages/Sustainability';
 import About from './Pages/About';
 import Life from './Pages/Life';
 
@@ -18,24 +17,22 @@ import CloudConsulting from './Pages/services/CloudConsulting';
 import PowerApps from './Pages/services/PowerApps';
 
 // Industries
-import Retail from './Pages/industries/Retails';
-import Fintech from './Pages/industries/Fintech';
-
-// Insights
-import News from './Pages/News';
-import CaseStudies from './Pages/CaseStudies';
+import Retail from './Pages/Industries/Retails';
+import Fintech from './Pages/Industries/Fintech';
+import CompanyNews from './Pages/News1';
+import CaseStudies from './Pages/CaseStudies'
 
 // Resources
 import Blogs from './Pages/resources/Blogs';
 import Whitepapers from './Pages/resources/Whitepapers';
-import ResourcesNews from './Pages/resources/News';
+import ResourcesNews from './Pages/resources/News2'; // This is News2 you mentioned
 import Events from './Pages/resources/Events';
 
 // Solutions
 import Finsol from './Pages/solutions/Finsol';
-import EHealth from './Pages/solutions/EHealth';      // ✅ new
-import POS from './Pages/solutions/POS';              // ✅ new
-import TaskManager from './Pages/solutions/TaskManager'; // ✅ new
+import EHealth from './Pages/solutions/EHealth';      
+import POS from './Pages/solutions/POS';              
+import TaskManager from './Pages/solutions/TaskManager'; 
 
 // Contact
 import Contact from './Pages/Contact';
@@ -56,21 +53,21 @@ function App() {
             {/* Who we are */}
             <Route path="/about" element={<About />} />
             <Route path="/life" element={<Life />} />
-            <Route path="/sustainability" element={<Sustainability />} />
             <Route path="/careers" element={<Careers />} />
+
             {/* What we do - Services */}
-            <Route path="/services/data" element={<DataPlatform />} />
-            <Route path="/services/ai" element={<EnterpriseAI />} />
-            <Route path="/services/cloud" element={<CloudConsulting />} />
-            <Route path="/services/apps" element={<PowerApps />} />
+            <Route path="/services/data-platform" element={<DataPlatform />} />
+            <Route path="/services/enterprise-ai" element={<EnterpriseAI />} />
+            <Route path="/services/cloud-consulting" element={<CloudConsulting />} />
+            <Route path="/services/power-apps" element={<PowerApps />} />
 
             {/* How we work - Industries */}
             <Route path="/industries/retail" element={<Retail />} />
             <Route path="/industries/fintech" element={<Fintech />} />
 
-            {/* Insights */}
-            <Route path="/news" element={<News />} />
-            <Route path="/case-studies" element={<CaseStudies />} />
+            {/* Company News */}
+            <Route path="/news" element={<CompanyNews />} />
+            <Route path="/case-studies" element={<CaseStudies />} /> {/* Add this if you have CaseStudies component */}
 
             {/* Resources */}
             <Route path="/resources/blogs" element={<Blogs />} />
@@ -79,11 +76,10 @@ function App() {
             <Route path="/resources/events" element={<Events />} />
 
             {/* Solutions */}
-            <Route path="/finsol" element={<Finsol />} />
-            <Route path="/e-health" element={<EHealth />} />
-            <Route path="/pos" element={<POS />} />
-            <Route path="/task-manager" element={<TaskManager />} />
-            {/* Add more as needed */}
+            <Route path="/solutions/finsol" element={<Finsol />} />
+            <Route path="/solutions/e-health" element={<EHealth />} />
+            <Route path="/solutions/pos" element={<POS />} />
+            <Route path="/solutions/task-manager" element={<TaskManager />} />
 
             {/* Contact */}
             <Route path="/contact" element={<Contact />} />
