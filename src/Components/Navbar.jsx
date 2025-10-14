@@ -8,7 +8,6 @@ import {
 } from 'react-icons/fa';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-
 const logo = '/thinksoft.jpg';
 
 const scrollToSection = (id) => {
@@ -18,7 +17,7 @@ const scrollToSection = (id) => {
 
 const MegaDropdown = ({ items, visible, onEnter, onLeave, closeMobileMenu }) => {
   const navigate = useNavigate();
-  
+
   const handleItemClick = (item, e) => {
     if (item.to?.startsWith('#')) {
       e.preventDefault();
@@ -34,17 +33,19 @@ const MegaDropdown = ({ items, visible, onEnter, onLeave, closeMobileMenu }) => 
     <div
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
-      className={`absolute left-1/2 -translate-x-1/2 z-10 w-screen max-w-2xl p-6 bg-white shadow-xl rounded-xl transition-all duration-300 ease-in-out ${
-        visible ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'
+      className={`absolute left-0 z-10 w-56 bg-white shadow-lg rounded-lg border border-gray-100 transition-all duration-200 ease-out ${
+        visible
+          ? 'opacity-100 visible translate-y-2'
+          : 'opacity-0 invisible translate-y-0 pointer-events-none'
       }`}
-      style={{ top: '72px' }}
+      style={{ top: '100%', marginTop: '8px' }}
     >
-      <div className="grid grid-cols-1 gap-2">
+      <div className="py-2">
         {items.map((item, i) => (
           <button
             key={i}
             onClick={(e) => handleItemClick(item, e)}
-            className="block w-full text-left px-4 py-3 text-sm text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200 border-l-2 border-transparent hover:border-blue-600"
+            className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-gray-900 rounded-md transition-colors duration-150"
           >
             {item.label}
           </button>
@@ -69,8 +70,8 @@ const MobileDropdown = ({ label, items, isOpen, onClick, closeMobileMenu }) => {
         className="flex items-center justify-between w-full text-left px-4 py-3 text-base font-semibold text-gray-900 hover:bg-gray-50 rounded-lg transition-colors duration-200"
       >
         {label}
-        <FaChevronDown 
-          className={`h-4 w-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} 
+        <FaChevronDown
+          className={`h-4 w-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
         />
       </button>
       {isOpen && (
@@ -79,7 +80,7 @@ const MobileDropdown = ({ label, items, isOpen, onClick, closeMobileMenu }) => {
             <button
               key={i}
               onClick={() => handleItemClick(item.to)}
-              className="block w-full text-left py-2 px-6 text-base text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-lg transition-colors duration-200 border-l-2 border-transparent hover:border-blue-600"
+              className="block w-full text-left py-2 px-6 text-base text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-lg transition-colors duration-200"
             >
               {item.label}
             </button>
@@ -110,7 +111,6 @@ const Navbar = () => {
     }
   }, [location]);
 
-  // Fixed menu items with correct paths
   const menuItems = [
     {
       label: 'Who we are',
@@ -132,13 +132,12 @@ const Navbar = () => {
     {
       label: 'How we work',
       items: [
-        { label: 'Retail', to: '/industries/retail' },
+        { label: 'Retail', to: '/industries/retails' },
         { label: 'Fintech', to: '/industries/fintech' },
         { label: 'News', to: '/news' },
         { label: 'Case Studies', to: '/case-studies' },
       ],
     },
- 
     {
       label: 'Resources',
       items: [
@@ -159,7 +158,6 @@ const Navbar = () => {
     },
   ];
 
-  // Desktop hover functions
   const openDropdown = (index) => {
     if (window.innerWidth >= 1024) {
       clearTimeout(hoverTimeout.current);
@@ -174,18 +172,15 @@ const Navbar = () => {
     }
   };
 
-  // Mobile click functions
   const toggleMobileDropdown = (index) => {
     setMobileOpenDropdown(mobileOpenDropdown === index ? null : index);
   };
 
-  // Handle direct navigation
   const handleNavigation = (path) => {
     navigate(path);
     closeMobileMenu();
   };
 
-  // Handle logo click - navigate to home
   const handleLogoClick = () => {
     navigate('/');
     closeMobileMenu();
@@ -198,7 +193,6 @@ const Navbar = () => {
         setMobileOpenDropdown(null);
       }
     };
-
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
@@ -206,29 +200,25 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 w-full z-50 bg-white text-gray-900 shadow-sm border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-15">
-          {/* Logo - Now using Link component for better accessibility */}
-          <Link 
-            to="/"
-            onClick={handleLogoClick}
-            className="flex items-center focus:outline-none"
-          >
-            <img src={logo} alt="ThinkSoft" className="h-15 w-auto" />
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <Link to="/" onClick={handleLogoClick} className="flex items-center focus:outline-none">
+            <img src={logo} alt="ThinkSoft" className="h-10 w-auto" />
             <span className="ml-3 text-xl font-bold text-gray-900">ThinkSoft</span>
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center space-x-10">
+          <div className="hidden lg:flex items-center space-x-8">
             {menuItems.map((menu, idx) => (
               <div
                 key={idx}
-                className="relative"
+                className="relative group"
                 onMouseEnter={() => openDropdown(idx)}
                 onMouseLeave={closeDropdown}
               >
-                <div className="flex items-center cursor-pointer text-sm font-semibold text-gray-700 hover:text-blue-600 transition-colors duration-200 py-2">
-                  {menu.label} 
-                  <FaChevronDown className="ml-1 h-3 w-3 transition-transform duration-200" />
+                <div className="flex items-center cursor-pointer text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors duration-200 py-2">
+                  {menu.label}
+                  <FaChevronDown className="ml-1 h-3 w-3 opacity-60 group-hover:opacity-100 transition-opacity" />
                 </div>
                 <MegaDropdown
                   items={menu.items}
@@ -243,17 +233,17 @@ const Navbar = () => {
 
           {/* CTA Button */}
           <div className="hidden lg:flex items-center">
-            <button 
+            <button
               onClick={() => handleNavigation('/contact')}
-              className="px-6 py-2.5 bg-blue-600 text-white rounded-lg font-semibold flex items-center hover:bg-blue-700 transition-all duration-200 shadow-sm hover:shadow-md"
+              className="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold flex items-center hover:bg-blue-700 transition-all duration-200 shadow-sm hover:shadow"
             >
-              Let's talk 
-              <FaChevronRight className="ml-2 h-4 w-4" />
+              Let's talk
+              <FaChevronRight className="ml-1.5 h-3.5 w-3.5" />
             </button>
           </div>
 
           {/* Mobile Menu Button */}
-          <button 
+          <button
             className="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
@@ -264,7 +254,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-gray-200 max-h-screen overflow-y-auto">
+        <div className="lg:hidden bg-white border-t border-gray-200 max-h-[70vh] overflow-y-auto">
           <div className="px-4 py-6">
             {menuItems.map((menu, i) => (
               <MobileDropdown
@@ -276,10 +266,8 @@ const Navbar = () => {
                 closeMobileMenu={closeMobileMenu}
               />
             ))}
-            
-            {/* Contact CTA */}
             <div className="pt-4 border-t border-gray-200 mt-4">
-              <button 
+              <button
                 onClick={() => handleNavigation('/contact')}
                 className="w-full px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold flex items-center justify-center hover:bg-blue-700 transition-all duration-200"
               >
