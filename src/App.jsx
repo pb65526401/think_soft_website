@@ -18,7 +18,7 @@ import PowerApps from './Pages/services/PowerApps';
 
 // Industries
 import Retails from './Pages/industries/Retails';
-import Fintech from './Pages/Industries/Fintech';
+import Fintech from './Pages/industries/Fintech';
 import CompanyNews from './Pages/News1';
 import CaseStudies from './Pages/CaseStudies'
 
