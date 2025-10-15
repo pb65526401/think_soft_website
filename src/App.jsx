@@ -1,5 +1,5 @@
 // src/App.jsx
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './Components/Navbar';
 import Footer from './Components/Footer';
@@ -20,28 +20,47 @@ import PowerApps from './Pages/services/PowerApps';
 import Retails from './Pages/industries/Retails';
 import Fintech from './Pages/industries/Fintech';
 import CompanyNews from './Pages/News1';
-import CaseStudies from './Pages/CaseStudies'
+import CaseStudies from './Pages/CaseStudies';
 
 // Resources
 import Blogs from './Pages/resources/Blogs';
 import Whitepapers from './Pages/resources/Whitepapers';
-import ResourcesNews from './Pages/resources/News2'; // This is News2 you mentioned
+import ResourcesNews from './Pages/resources/News2';
 import Events from './Pages/resources/Events';
 
 // Solutions
 import Finsol from './Pages/solutions/Finsol';
-import CRM from './Pages/solutions/CRM';      
-import HMIS from './Pages/solutions/HMIS';              
-import RealEstate from './Pages/solutions/RealEstate'; 
-
-// Contact
-import Contact from './Pages/Contact';
-
-// Fallback
-import NotFound from './Pages/NotFound';
+import CRM from './Pages/solutions/CRM';
+import HMIS from './Pages/solutions/HMIS';
+import RealEstate from './Pages/solutions/RealEstate';
 import LMS from './Pages/solutions/LMS';
 
+// Contact & Fallback
+import Contact from './Pages/Contact';
+import NotFound from './Pages/NotFound';
+
+// 🟢 Import n8n Chat SDK
+import '@n8n/chat/style.css';
+import { createChat } from '@n8n/chat';
+
 function App() {
+  useEffect(() => {
+    // ✅ Initialize n8n chatbot once when app loads
+    createChat({
+      webhookUrl: 'https://ahmadkhan526401.app.n8n.cloud/webhook/e4a5537a-a0a7-4805-9459-aa82d4de565e/chat', // 🔗 Replace with your real webhook URL
+      mode: 'bubble', // floating bubble mode
+      theme: {
+        primaryColor: '#0078D4', // ThinkSoft Blue
+        chatTitle: 'ThinkSoft Assistant 🤖',
+        darkMode: false,
+      },
+      position: 'right', // can also be 'left'
+      initialMessage: '👋 Hello! I’m the ThinkSoft Assistant. How can I help you today?',
+      inputPlaceholder: 'Type your message here...',
+      defaultLanguage: 'en',
+    });
+  }, []);
+
   return (
     <Router>
       <div className="min-h-screen flex flex-col">
@@ -68,7 +87,7 @@ function App() {
 
             {/* Company News */}
             <Route path="/news" element={<CompanyNews />} />
-            <Route path="/case-studies" element={<CaseStudies />} /> {/* Add this if you have CaseStudies component */}
+            <Route path="/case-studies" element={<CaseStudies />} />
 
             {/* Resources */}
             <Route path="/resources/blogs" element={<Blogs />} />
